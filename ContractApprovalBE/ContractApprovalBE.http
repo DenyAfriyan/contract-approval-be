@@ -1,0 +1,48 @@
+@ContractApprovalBE_HostAddress = http://localhost:5155
+@Token = replace-with-token
+
+POST {{ContractApprovalBE_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "password"
+}
+
+###
+
+GET {{ContractApprovalBE_HostAddress}}/api/contracts?page=1&pageSize=10&search=&sortBy=createdAt&sortDirection=desc
+Authorization: Bearer {{Token}}
+Accept: application/json
+
+###
+
+POST {{ContractApprovalBE_HostAddress}}/api/contracts
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+{
+  "contractNumber": "C-001",
+  "customerName": "Example Customer",
+  "contractValue": 1000000
+}
+
+###
+
+POST {{ContractApprovalBE_HostAddress}}/api/contracts/1/submit
+Authorization: Bearer {{Token}}
+
+###
+
+POST {{ContractApprovalBE_HostAddress}}/api/contracts/1/approve
+Authorization: Bearer {{Token}}
+
+###
+
+POST {{ContractApprovalBE_HostAddress}}/api/contracts/1/reject
+Authorization: Bearer {{Token}}
+
+###
+
+GET {{ContractApprovalBE_HostAddress}}/api/audit-logs?take=100
+Authorization: Bearer {{Token}}
